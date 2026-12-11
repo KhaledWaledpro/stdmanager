@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://unpkg.com/htmx.org@2.0.8"></script>
+    <link rel="stylesheet" href="{{ url_for('static', path='/style.css') }}">
+    <title>Document</title>
+</head>
+<body>
+    <form hx-post="/addstd" hx-target="#student" hx-on::after-request="htmx.trigger('#student', 'loadStudents')">
+        <input type="text" name="name" placeholder="enter student name">
+        <input type="text" name="age" placeholder="enter student age">
+        <input type="text" name="phone" placeholder="enter student phone">
+        <button type="submit">Add Student</button>
+    </form>
+    <div id="student" hx-get="/getstd" hx-trigger="load, loadStudents"></div>
+</body>
+</html>

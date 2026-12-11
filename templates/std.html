@@ -1,0 +1,38 @@
+<table border="1" cellpadding="10">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Phone</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% if student %}
+            {% for std in student %}
+            <tr>
+                <td>{{ std.id }}</td>
+                <td>{{ std.name }}</td>
+                <td>{{ std.age }}</td>
+                <td>{{ std.phone }}</td>
+                <td>
+                    <button
+                        hx-delete="/delete/{{ std.id }}"
+                        hx-target="#student"
+                        hx-swap="innerHTML"
+                        hx-confirm="Are you sure?"
+                    >
+                        Delete
+                    </button>
+                </td>
+            </tr>
+            {% endfor %}
+        {% else %}
+            <tr>
+                <td colspan="5">No students found.</td>
+            </tr>
+        {% endif %}
+    </tbody>
+</table>
