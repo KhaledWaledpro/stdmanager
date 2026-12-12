@@ -1,5 +1,7 @@
+import os
 from fastapi import FastAPI, Request, Form
 from sqlmodel import SQLModel, Session, Field, select, create_engine
+from sqlalchemy.pool import NullPool
 from fastapi.templating import Jinja2Templates
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import HTMLResponse
@@ -17,8 +19,18 @@ class Student(SQLModel, table=True):
 
 #------schema-----
 
-database_url = "sqlite:///database.db"
-engine = create_engine(database_url)
+database_url = os.getenv("DATABASE_URL")
+if not database_url:
+    if os.getenv("VERCEL"):
+        database_url = "sqlite:////tmp/database.db"
+    else:
+        database_url = "sqlite:///database.db"
+
+engine = create_engine(
+    database_url,
+    connect_args={"check_same_thread": False} if database_url.startswith("sqlite") else {},
+    poolclass=NullPool,
+)
 SQLModel.metadata.create_all(engine)
 
 
